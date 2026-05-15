@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3DJuegos - Todo sobre videojuegos</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="https://img.icons8.com/color/48/controller.png" />
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header id="header">
+    <div class="nav-top">
+      <span class="nav-brand">🎮 <strong>3DJuegos</strong></span>
+      <nav class="nav-links">
+        <a href="#" class="active">Inicio</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#noticias">Noticias</a>
+        <a href="#analisis">Análisis</a>
+        <a href="#galeria">Galería</a>
+        <a href="#guias">Guías</a>
+        <a href="#trivia">Trivia</a>
+        <a href="#tienda">Tienda</a>
+      </nav>
+      <div class="nav-search">
+        <input type="text" id="globalSearch" placeholder="🔍 Buscar juegos, guías y más..." />
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" onclick="abrirCarrito()" title="Abrir carrito">
+          🛒 <span id="cartCount">0</span>
+        </button>
+        <button class="icon-btn" type="button" onclick="abrirCuentaModal()" title="Mi cuenta">
+          👤
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🔥 Lo más reciente</div>
+      <h1>Tu hub de<br /><span class="hero-highlight">videojuegos</span></h1>
+      <p>Descubre noticias, guías, análisis, vídeos, trivia y una tienda de juegos con carrito activo.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="scrollTo('#tienda')">Ir a la tienda</button>
+        <button class="btn-secondary" onclick="abrirCuentaModal()">Crear usuario</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <span id="statTotal">0</span>
+        <label>Juegos</label>
+      </div>
+      <div class="stat-box">
+        <span id="statResenados">0</span>
+        <label>Reseñas</label>
+      </div>
+      <div class="stat-box">
+        <span id="statMiLista">0</span>
+        <label>Custom</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FILTROS ===== -->
+  <section class="filtros-bar">
+    <div class="filtros-inner">
+      <div class="filtros-grupo">
+        <label for="filtroGenero">Género</label>
+        <select id="filtroGenero" onchange="filtrarJuegos()">
+          <option value="todos">Todos</option>
+          <option value="Shooter">Shooter</option>
+          <option value="Aventura">Aventura</option>
+          <option value="Acción">Acción</option>
+          <option value="RPG">RPG</option>
+          <option value="Estrategia">Estrategia</option>
+          <option value="Deportes">Deportes</option>
+          <option value="Simulación">Simulación</option>
+        </select>
+      </div>
+      <div class="filtros-grupo">
+        <label for="filtroOrden">Ordenar por</label>
+        <select id="filtroOrden" onchange="filtrarJuegos()">
+          <option value="titulo">Título</option>
+          <option value="genero">Género</option>
+          <option value="rating">Rating</option>
+        </select>
+      </div>
+      <div class="filtros-grupo">
+        <label>Plataforma</label>
+        <div class="vista-btns">
+          <button class="vista-btn active" onclick="filtrarPlataforma('todos', this)">Todas</button>
+          <button class="vista-btn" onclick="filtrarPlataforma('PC', this)">PC</button>
+          <button class="vista-btn" onclick="filtrarPlataforma('Web', this)">Web</button>
+          <button class="vista-btn" onclick="filtrarPlataforma('Browser', this)">Browser</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN BIBLIOTECA ===== -->
+  <section class="catalogo-section" id="biblioteca">
+    <div class="seccion-header">
+      <h2>📚 Biblioteca de juegos</h2>
+      <span class="contador" id="contadorJuegos">0 juegos</span>
+    </div>
+    <div id="gamesGrid" class="games-grid"></div>
+  </section>
+
+  <!-- ===== SECCIÓN NOTICIAS ===== -->
+  <section class="catalogo-section" id="noticias">
+    <div class="seccion-header">
+      <h2>📰 Noticias</h2>
+    </div>
+    <div id="newsGrid" class="games-grid"></div>
+  </section>
+
+  <!-- ===== SECCIÓN ANÁLISIS ===== -->
+  <section class="catalogo-section" id="analisis">
+    <div class="seccion-header">
+      <h2>📝 Análisis</h2>
+    </div>
+    <div id="reviewsGrid" class="games-grid"></div>
+  </section>
+
+  <!-- ===== SECCIÓN GALERÍA ===== -->
+  <section class="catalogo-section" id="galeria">
+    <div class="seccion-header">
+      <h2>📸 Galería de fotos y vídeos</h2>
+    </div>
+    <div id="galleryGrid" class="games-grid"></div>
+  </section>
+
+  <!-- ===== SECCIÓN GUÍAS ===== -->
+  <section class="catalogo-section" id="guias">
+    <div class="seccion-header">
+      <h2>🧠 Guías y trucos</h2>
+    </div>
+    <div id="guidesGrid" class="games-grid"></div>
+  </section>
+
+  <!-- ===== SECCIÓN TRIVIA ===== -->
+  <section class="catalogo-section" id="trivia">
+    <div class="seccion-header">
+      <h2>❓ Trivia seleccionable</h2>
+    </div>
+    <div class="trivia-controls">
+      <button class="btn-secondary" onclick="seleccionarTrivia('Juegos')">Juegos</button>
+      <button class="btn-secondary" onclick="seleccionarTrivia('Tech')">Tech</button>
+      <button class="btn-secondary" onclick="seleccionarTrivia('Series')">Series</button>
+    </div>
+    <div id="triviaContent" class="trivia-box"></div>
+  </section>
+
+  <!-- ===== SECCIÓN TIENDA ===== -->
+  <section class="catalogo-section" id="tienda">
+    <div class="seccion-header">
+      <h2>🛍️ Tienda de juegos</h2>
+    </div>
+    <div id="storeGrid" class="store-grid"></div>
+  </section>
+
+  <!-- ===== CARGANDO / ERROR / TOAST ===== -->
+  <section id="loadingSection" class="loading-section hidden">
+    <div class="spinner"></div>
+    Cargando catálogo...
+  </section>
+  <section id="errorSection" class="error-section hidden">
+    <p id="errorMsg"></p>
+  </section>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ===== MODAL DETALLE JUEGO ===== -->
+  <div id="modalDetalle" class="modal hidden">
+    <div class="modal-box">
+      <button class="modal-close" type="button" onclick="cerrarModal('modalDetalle')">✕</button>
+      <img id="detImg" src="https://via.placeholder.com/580x220/1a1a1a/f97316?text=Sin+Imagen" alt="Detalle juego" />
+      <div class="modal-body">
+        <div class="modal-badges">
+          <span id="detGenero" class="badge-genero">Género</span>
+          <span id="detPlataforma" class="badge-plat">Plataforma</span>
+          <span id="detCustom" class="badge-custom hidden">Custom</span>
+        </div>
+        <h2 id="detTitulo">Título del juego</h2>
+        <p id="detDesc" class="det-desc">Descripción del juego</p>
+        <div class="modal-body">
+          <h3>Escribe o actualiza tu reseña</h3>
+          <div id="estrellasInput" class="estrellas-input"></div>
+          <textarea id="detReview" maxlength="300"></textarea>
+          <small id="charCount">0/300</small>
+          <div class="modal-actions">
+            <button class="btn-primary" onclick="guardarResena()">Guardar reseña</button>
+            <button class="btn-secondary" onclick="generarResenaIA()">Generar IA</button>
+            <button class="btn-danger" onclick="eliminarJuego()">Eliminar</button>
+          </div>
+          <div id="aiLoading" class="ai-loading hidden">Generando reseña con IA...</div>
+          <div id="aiError" class="ai-error hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL AGREGAR JUEGO ===== -->
+  <div id="modalAgregar" class="modal hidden">
+    <div class="modal-box modal-sm">
+      <button class="modal-close" type="button" onclick="cerrarModal('modalAgregar')">✕</button>
+      <div class="modal-body">
+        <h2>Agregar juego</h2>
+        <div class="form-group">
+          <label for="addTitulo">Título</label>
+          <input id="addTitulo" type="text" placeholder="Nombre del juego" />
+          <span id="errTitulo" class="field-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="addGenero">Género</label>
+          <input id="addGenero" type="text" placeholder="Shooter, RPG, etc." />
+          <span id="errGenero" class="field-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="addPlataforma">Plataforma</label>
+          <input id="addPlataforma" type="text" value="PC (Windows)" />
+        </div>
+        <div class="form-group">
+          <label for="addImagen">URL de imagen</label>
+          <input id="addImagen" type="text" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="addDesc">Descripción</label>
+          <textarea id="addDesc" placeholder="Breve descripción"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-primary" onclick="agregarJuego()">Agregar juego</button>
+          <button class="btn-secondary" onclick="cerrarModal('modalAgregar')">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL CARRITO ===== -->
+  <div id="modalCarrito" class="modal hidden">
+    <div class="modal-box modal-sm">
+      <button class="modal-close" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
+      <div class="modal-body">
+        <h2>Carrito de compras</h2>
+        <div id="cartItems"></div>
+        <div class="cart-summary">
+          <div>Total: <strong id="cartTotal">$0.00</strong></div>
+          <button class="btn-primary" onclick="checkoutCarrito()">Finalizar compra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL CUENTA ===== -->
+  <div id="modalCuenta" class="modal hidden">
+    <div class="modal-box modal-sm">
+      <button class="modal-close" type="button" onclick="cerrarModal('modalCuenta')">✕</button>
+      <div class="modal-body">
+        <h2>Cuenta de usuario</h2>
+        <div id="accountStatus" class="user-status hidden"></div>
+        <div class="account-tabs">
+          <button id="authTabLogin" class="tab active" onclick="switchAuthTab('login')">Iniciar sesión</button>
+          <button id="authTabRegister" class="tab" onclick="switchAuthTab('register')">Crear usuario</button>
+          <button id="authTabRecover" class="tab" onclick="switchAuthTab('recover')">Recuperar clave</button>
+        </div>
+        <div id="loginPanel">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="usuario@correo.com" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Clave</label>
+            <input id="loginPassword" type="password" placeholder="Tu contraseña" />
+          </div>
+          <div class="modal-actions">
+            <button class="btn-primary" onclick="iniciarSesion()">Entrar</button>
+          </div>
+        </div>
+        <div id="registerPanel" class="hidden">
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" type="email" placeholder="usuario@correo.com" />
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Clave</label>
+            <input id="registerPassword" type="password" placeholder="Crea una contraseña" />
+          </div>
+          <div class="form-group">
+            <label for="registerConfirm">Confirmar clave</label>
+            <input id="registerConfirm" type="password" placeholder="Repite la contraseña" />
+          </div>
+          <div class="modal-actions">
+            <button class="btn-primary" onclick="registrarUsuario()">Registrar</button>
+          </div>
+        </div>
+        <div id="recoverPanel" class="hidden">
+          <div class="form-group">
+            <label for="recoverEmail">Email</label>
+            <input id="recoverEmail" type="email" placeholder="usuario@correo.com" />
+          </div>
+          <div class="form-group">
+            <label for="recoverPassword">Nueva clave</label>
+            <input id="recoverPassword" type="password" placeholder="Nueva contraseña" />
+          </div>
+          <div class="modal-actions">
+            <button class="btn-primary" onclick="recuperarClave()">Recuperar clave</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
